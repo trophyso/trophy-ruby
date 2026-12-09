@@ -1703,6 +1703,87 @@ client.users.update_goal(
 </dl>
 </details>
 
+<details><summary><code>client.users.<a href="/lib/trophy/users/client.rb">complete_objective</a>(id, key, request) -> Trophy::Types::ObjectiveCompletionResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Mark an API activation objective as completed for a user.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.users.complete_objective(
+  id: "user-123",
+  key: "finish-onboarding"
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The user's ID in your database.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**key:** `String` — The activation objective's key.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**completed_at:** `String` — When the user completed the objective, in ISO 8601.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Trophy::Users::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.users.<a href="/lib/trophy/users/client.rb">streak</a>(id) -> Trophy::Types::StreakResponse</code></summary>
 <dl>
 <dd>
@@ -2094,7 +2175,7 @@ client.users.leaderboard(
 <dl>
 <dd>
 
-**run:** `String` — Specific run date in YYYY-MM-DD format. If not provided, returns the current run.
+**run:** `String` — Specific run date in YYYY-MM-DD format. If not provided, returns the user's current run, in their timezone, or the last run once the leaderboard has ended.
     
 </dd>
 </dl>
@@ -2727,7 +2808,7 @@ client.leaderboards.get(
 <dl>
 <dd>
 
-**run:** `String` — Specific run date in YYYY-MM-DD format. If not provided, returns the current run.
+**run:** `String` — Specific run date in YYYY-MM-DD format, on or before today in any timezone. If not provided, returns the current run, in the timezone of the user given by userId, or in UTC without one, or the last run once the leaderboard has ended.
     
 </dd>
 </dl>
@@ -4184,6 +4265,565 @@ client.admin.metrics.batch_events(request: [{
 </dl>
 </details>
 
+## Admin Plans
+<details><summary><code>client.admin.plans.<a href="/lib/trophy/admin/plans/client.rb">list</a>() -> Internal::Types::Array[Trophy::Types::AdminPlan]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List plans.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.admin.plans.list(
+  limit: 1,
+  skip: 1
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**limit:** `Integer` — Number of records to return.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**skip:** `Integer` — Number of records to skip from the start of the list.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Trophy::Admin::Plans::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.admin.plans.<a href="/lib/trophy/admin/plans/client.rb">create</a>(request) -> Trophy::Types::CreatePlansResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create plans.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.admin.plans.create(request: [{
+  key: "pro",
+  name: "Pro",
+  price: 10,
+  interval: "month",
+  worth: 120
+}, {
+  key: "quarterly",
+  name: "Quarterly",
+  price: 25,
+  interval: "month",
+  interval_count: 3,
+  worth: 120
+}])
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Internal::Types::Array[Trophy::Types::CreatePlanRequestItem]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Trophy::Admin::Plans::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.admin.plans.<a href="/lib/trophy/admin/plans/client.rb">delete</a>() -> Trophy::Types::DeletePlansResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete plans by ID. Subscriptions to a deleted plan stay, with `plan` set to `null`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.admin.plans.delete(ids: %w[550e8400-e29b-41d4-a716-446655440000 550e8400-e29b-41d4-a716-446655440001])
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**ids:** `String` — Plan IDs to delete. Repeat the query param or provide a comma-separated list.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Trophy::Admin::Plans::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.admin.plans.<a href="/lib/trophy/admin/plans/client.rb">update</a>(request) -> Trophy::Types::UpdatePlansResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update plans by ID. Fields you leave out don't change.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.admin.plans.update(request: [{
+  id: "550e8400-e29b-41d4-a716-446655440000",
+  name: "Pro (annual)",
+  price: 100,
+  interval: "year"
+}, {
+  id: "550e8400-e29b-41d4-a716-446655440001",
+  worth: 150
+}])
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Internal::Types::Array[Trophy::Types::UpdatePlanRequestItem]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Trophy::Admin::Plans::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.admin.plans.<a href="/lib/trophy/admin/plans/client.rb">get</a>(id) -> Trophy::Types::AdminPlan</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a plan by ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.admin.plans.get(id: "550e8400-e29b-41d4-a716-446655440000")
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The UUID of the plan to retrieve.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Trophy::Admin::Plans::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Admin Subscriptions
+<details><summary><code>client.admin.subscriptions.<a href="/lib/trophy/admin/subscriptions/client.rb">list</a>() -> Internal::Types::Array[Trophy::Types::AdminSubscription]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List a user's subscriptions.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.admin.subscriptions.list(
+  user_id: "user-123",
+  limit: 1,
+  skip: 1
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**user_id:** `String` — The user's ID in your database.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Integer` — Number of records to return.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**skip:** `Integer` — Number of records to skip from the start of the list.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Trophy::Admin::Subscriptions::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.admin.subscriptions.<a href="/lib/trophy/admin/subscriptions/client.rb">set</a>(request) -> Trophy::Types::SetSubscriptionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create or replace subscriptions, each matched by `userId` and `key`. Send the whole subscription each time: fields you leave out reset to their defaults.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.admin.subscriptions.set(request: [{
+  user_id: "user-123",
+  key: "sub_1QxYz",
+  plan: "pro",
+  status: "trialing",
+  product: "pro_monthly",
+  started_at: "2026-09-10T09:00:00Z",
+  trial_ends_at: "2026-09-17T09:00:00Z",
+  period_ends_at: "2026-09-17T09:00:00Z"
+}])
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Internal::Types::Array[Trophy::Types::SetSubscriptionRequestItem]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Trophy::Admin::Subscriptions::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.admin.subscriptions.<a href="/lib/trophy/admin/subscriptions/client.rb">delete</a>() -> Trophy::Types::DeleteSubscriptionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete subscriptions by ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.admin.subscriptions.delete(ids: %w[3c2b1a0f-9e8d-4c7b-a6f5-e4d3c2b1a0f9 550e8400-e29b-41d4-a716-446655440001])
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**ids:** `String` — Subscription IDs to delete. Repeat the query param or provide a comma-separated list.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Trophy::Admin::Subscriptions::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Admin Leaderboards
 <details><summary><code>client.admin.leaderboards.<a href="/lib/trophy/admin/leaderboards/client.rb">list</a>() -> Internal::Types::Array[Trophy::Types::AdminLeaderboard]</code></summary>
 <dl>
@@ -4674,7 +5314,7 @@ client.admin.streaks.reset(users: [{
 <dl>
 <dd>
 
-Get branding, experimentation, and aggregation settings.
+Get branding, experimentation, aggregation and currency settings.
 </dd>
 </dl>
 </dd>
@@ -4728,7 +5368,7 @@ client.admin.settings.get
 <dl>
 <dd>
 
-Update branding, experimentation, and aggregation settings.
+Update branding, experimentation, aggregation and currency settings.
 </dd>
 </dl>
 </dd>
@@ -4756,7 +5396,8 @@ client.admin.settings.update(
     control_ratio: 10,
     user_activation_window: 14
   },
-  aggregation_period: "weekly"
+  aggregation_period: "weekly",
+  currency: "USD"
 )
 ```
 </dd>
@@ -4789,6 +5430,14 @@ client.admin.settings.update(
 <dd>
 
 **aggregation_period:** `Trophy::Types::AdminAggregationPeriod` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**currency:** `Trophy::Types::AdminCurrency` 
     
 </dd>
 </dl>

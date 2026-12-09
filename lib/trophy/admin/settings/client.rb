@@ -15,7 +15,7 @@ module Trophy
           @environment = environment
         end
 
-        # Get branding, experimentation, and aggregation settings.
+        # Get branding, experimentation, aggregation and currency settings.
         #
         # @param request_options [Hash]
         # @param _params [Hash]
@@ -47,7 +47,7 @@ module Trophy
           end
         end
 
-        # Update branding, experimentation, and aggregation settings.
+        # Update branding, experimentation, aggregation and currency settings.
         #
         # @param request_options [Hash]
         # @param params [Trophy::Admin::Settings::Types::UpdateAdminSettingsRequest]

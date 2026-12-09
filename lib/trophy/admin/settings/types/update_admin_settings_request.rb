@@ -10,6 +10,8 @@ module Trophy
           field :experimentation, -> { Trophy::Types::UpdateAdminSettingsExperimentation }, optional: true, nullable: false
 
           field :aggregation_period, -> { Trophy::Types::AdminAggregationPeriod }, optional: true, nullable: false, api_name: "aggregationPeriod"
+
+          field :currency, -> { Trophy::Types::AdminCurrency }, optional: true, nullable: false
         end
       end
     end
