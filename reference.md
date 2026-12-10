@@ -4265,6 +4265,90 @@ client.admin.metrics.batch_events(request: [{
 </dl>
 </details>
 
+<details><summary><code>client.admin.metrics.<a href="/lib/trophy/admin/metrics/client.rb">set_baselines</a>(request) -> Trophy::Types::SetMetricBaselinesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Set historical metric totals for users from before tracking started in Trophy.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.admin.metrics.set_baselines(baselines: [{
+  user: {
+    id: "user-123",
+    email: "user@example.com",
+    tz: "Europe/London"
+  },
+  metric_id: "d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+  value: 48000
+}, {
+  user: {
+    id: "user-456"
+  },
+  metric_id: "d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+  value: 1200
+}])
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**baselines:** `Internal::Types::Array[Trophy::Admin::Metrics::Types::SetMetricBaselinesRequestBaselinesItem]` — Baselines to set. Maximum 100 per request.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**notify:** `Internal::Types::Boolean` — Send achievement emails, push notifications, and webhooks for any achievements completed. Defaults to false.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Trophy::Admin::Metrics::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Admin Plans
 <details><summary><code>client.admin.plans.<a href="/lib/trophy/admin/plans/client.rb">list</a>() -> Internal::Types::Array[Trophy::Types::AdminPlan]</code></summary>
 <dl>

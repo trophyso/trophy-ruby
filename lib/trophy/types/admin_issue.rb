@@ -10,6 +10,8 @@ module Trophy
 
       field :boost_id, -> { String }, optional: true, nullable: false, api_name: "boostId"
 
+      field :metric_id, -> { String }, optional: true, nullable: false, api_name: "metricId"
+
       field :index, -> { Integer }, optional: true, nullable: false
 
       field :severity, -> { Trophy::Types::AdminIssueSeverity }, optional: false, nullable: false
