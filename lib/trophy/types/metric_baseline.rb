@@ -8,6 +8,8 @@ module Trophy
 
       field :metric_id, -> { String }, optional: false, nullable: false, api_name: "metricId"
 
+      field :event_attribute, -> { Trophy::Types::MetricBaselineEventAttribute }, optional: true, nullable: false, api_name: "eventAttribute"
+
       field :value, -> { Integer }, optional: false, nullable: false
 
       field :total, -> { Integer }, optional: false, nullable: false

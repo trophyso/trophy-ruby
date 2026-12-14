@@ -12,6 +12,8 @@ module Trophy
 
       field :metric_id, -> { String }, optional: true, nullable: false, api_name: "metricId"
 
+      field :event_attribute, -> { Trophy::Types::MetricBaselineEventAttribute }, optional: true, nullable: false, api_name: "eventAttribute"
+
       field :index, -> { Integer }, optional: true, nullable: false
 
       field :severity, -> { Trophy::Types::AdminIssueSeverity }, optional: false, nullable: false
