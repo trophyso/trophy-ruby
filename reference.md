@@ -4359,6 +4359,341 @@ client.admin.metrics.set_baselines(baselines: [{
 </dl>
 </details>
 
+## Admin Entitlements
+<details><summary><code>client.admin.entitlements.<a href="/lib/trophy/admin/entitlements/client.rb">list</a>() -> Internal::Types::Array[Trophy::Types::AdminEntitlement]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List entitlements.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.admin.entitlements.list(
+  limit: 1,
+  skip: 1
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**limit:** `Integer` — Number of records to return.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**skip:** `Integer` — Number of records to skip from the start of the list.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Trophy::Admin::Entitlements::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.admin.entitlements.<a href="/lib/trophy/admin/entitlements/client.rb">create</a>(request) -> Trophy::Types::CreateEntitlementsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create entitlements.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.admin.entitlements.create(request: [{
+  key: "unlimited-exports",
+  name: "Unlimited exports",
+  description: "Export reports to CSV and PDF without monthly limits."
+}, {
+  key: "priority-support",
+  name: "Priority support"
+}])
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Internal::Types::Array[Trophy::Types::CreateEntitlementRequestItem]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Trophy::Admin::Entitlements::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.admin.entitlements.<a href="/lib/trophy/admin/entitlements/client.rb">delete</a>() -> Trophy::Types::DeleteEntitlementsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete entitlements by ID. Deleted entitlements are removed from any plans they were attached to.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.admin.entitlements.delete(ids: %w[660e8400-e29b-41d4-a716-446655440000 660e8400-e29b-41d4-a716-446655440001])
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**ids:** `String` — Entitlement IDs to delete. Repeat the query param or provide a comma-separated list.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Trophy::Admin::Entitlements::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.admin.entitlements.<a href="/lib/trophy/admin/entitlements/client.rb">update</a>(request) -> Trophy::Types::UpdateEntitlementsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update entitlements by ID. Fields you leave out don't change.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.admin.entitlements.update(request: [{
+  id: "660e8400-e29b-41d4-a716-446655440000",
+  name: "Unlimited data exports",
+  description: "Export CSV, PDF, and JSON reports."
+}, {
+  id: "660e8400-e29b-41d4-a716-446655440001"
+}])
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Internal::Types::Array[Trophy::Types::UpdateEntitlementRequestItem]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Trophy::Admin::Entitlements::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.admin.entitlements.<a href="/lib/trophy/admin/entitlements/client.rb">get</a>(id) -> Trophy::Types::AdminEntitlement</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get an entitlement by ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.admin.entitlements.get(id: "660e8400-e29b-41d4-a716-446655440000")
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The UUID of the entitlement to retrieve.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Trophy::Admin::Entitlements::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Admin Plans
 <details><summary><code>client.admin.plans.<a href="/lib/trophy/admin/plans/client.rb">list</a>() -> Internal::Types::Array[Trophy::Types::AdminPlan]</code></summary>
 <dl>
@@ -4465,7 +4800,8 @@ client.admin.plans.create(request: [{
   name: "Pro",
   price: 10,
   interval: "month",
-  worth: 120
+  worth: 120,
+  entitlement_ids: ["660e8400-e29b-41d4-a716-446655440000"]
 }, {
   key: "quarterly",
   name: "Quarterly",

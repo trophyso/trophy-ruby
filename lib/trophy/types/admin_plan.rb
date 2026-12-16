@@ -17,6 +17,8 @@ module Trophy
       field :interval_count, -> { Integer }, optional: true, nullable: false, api_name: "intervalCount"
 
       field :worth, -> { Integer }, optional: false, nullable: false
+
+      field :entitlement_ids, -> { Internal::Types::Array[String] }, optional: false, nullable: false, api_name: "entitlementIds"
     end
   end
 end

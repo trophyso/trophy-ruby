@@ -34,6 +34,11 @@ module Trophy
         @metrics ||= Trophy::Admin::Metrics::Client.new(client: @client, base_url: @base_url, environment: @environment)
       end
 
+      # @return [Trophy::Entitlements::Client]
+      def entitlements
+        @entitlements ||= Trophy::Admin::Entitlements::Client.new(client: @client, base_url: @base_url, environment: @environment)
+      end
+
       # @return [Trophy::Plans::Client]
       def plans
         @plans ||= Trophy::Admin::Plans::Client.new(client: @client, base_url: @base_url, environment: @environment)
