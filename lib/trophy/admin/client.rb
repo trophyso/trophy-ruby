@@ -49,6 +49,11 @@ module Trophy
         @subscriptions ||= Trophy::Admin::Subscriptions::Client.new(client: @client, base_url: @base_url, environment: @environment)
       end
 
+      # @return [Trophy::Points::Client]
+      def points
+        @points ||= Trophy::Admin::Points::Client.new(client: @client, base_url: @base_url, environment: @environment)
+      end
+
       # @return [Trophy::Leaderboards::Client]
       def leaderboards
         @leaderboards ||= Trophy::Admin::Leaderboards::Client.new(client: @client, base_url: @base_url, environment: @environment)
@@ -77,11 +82,6 @@ module Trophy
       # @return [Trophy::Tenants::Client]
       def tenants
         @tenants ||= Trophy::Admin::Tenants::Client.new(client: @client, base_url: @base_url, environment: @environment)
-      end
-
-      # @return [Trophy::Points::Client]
-      def points
-        @points ||= Trophy::Admin::Points::Client.new(client: @client, base_url: @base_url, environment: @environment)
       end
     end
   end

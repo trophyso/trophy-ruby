@@ -11,6 +11,7 @@ module Trophy
       TIME = "time"
       USER_CREATION = "user_creation"
       REWARD = "reward"
+      ADJUSTMENT = "adjustment"
     end
   end
 end

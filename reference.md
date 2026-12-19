@@ -5254,6 +5254,91 @@ client.admin.subscriptions.delete(ids: %w[3c2b1a0f-9e8d-4c7b-a6f5-e4d3c2b1a0f9 5
 </dl>
 </details>
 
+## Admin Points
+<details><summary><code>client.admin.points.<a href="/lib/trophy/admin/points/client.rb">set_totals</a>(request) -> Trophy::Types::SetPointsTotalsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Set users' totals in points systems.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.admin.points.set_totals(totals: [{
+  user: {
+    id: "user-123",
+    email: "user@example.com",
+    tz: "Europe/London"
+  },
+  system_id: "0040fe51-6bce-4b44-b0ad-bddc4e123534",
+  total: 1200
+}, {
+  user: {
+    id: "user-456"
+  },
+  system_id: "0040fe51-6bce-4b44-b0ad-bddc4e123534",
+  total: 300
+}])
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**totals:** `Internal::Types::Array[Trophy::Admin::Points::Types::SetPointsTotalsRequestTotalsItem]` — Totals to set. Maximum 100 per request.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**notify:** `Internal::Types::Boolean` — Send points webhooks for the changes. Defaults to false.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Trophy::Admin::Points::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Admin Leaderboards
 <details><summary><code>client.admin.leaderboards.<a href="/lib/trophy/admin/leaderboards/client.rb">list</a>() -> Internal::Types::Array[Trophy::Types::AdminLeaderboard]</code></summary>
 <dl>
