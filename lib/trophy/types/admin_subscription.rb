@@ -10,6 +10,8 @@ module Trophy
 
       field :key, -> { String }, optional: false, nullable: false
 
+      field :source, -> { Trophy::Types::AdminSubscriptionSource }, optional: false, nullable: false
+
       field :plan, -> { String }, optional: true, nullable: false
 
       field :product, -> { String }, optional: true, nullable: false

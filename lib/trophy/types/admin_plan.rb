@@ -2,7 +2,8 @@
 
 module Trophy
   module Types
-    # A plan. Amounts are in your settings' `currency`.
+    # A plan: a tier users pay for, like Pro, whatever their billing period. Its price and interval are its usual price,
+    # which subscriptions default to; each subscription keeps its own. Amounts are in your settings' `currency`.
     class AdminPlan < Internal::Types::Model
       field :id, -> { String }, optional: false, nullable: false
 

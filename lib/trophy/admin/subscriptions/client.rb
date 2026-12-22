@@ -92,7 +92,8 @@ module Trophy
           end
         end
 
-        # Delete subscriptions by ID.
+        # Delete subscriptions by ID. Subscriptions from Stripe or RevenueCat are read-only, so each of their IDs is
+        # returned as an issue.
         #
         # @param request_options [Hash]
         # @param params [Hash]
